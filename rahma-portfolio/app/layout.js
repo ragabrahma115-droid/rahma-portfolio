@@ -24,14 +24,20 @@ export const metadata = {
   description: desc,
   openGraph: { type: "website", siteName: "Rahma Ragab", title: "Rahma Ragab | UI/UX Designer", description: desc, images: og },
   twitter: { card: "summary_large_image", title: "Rahma Ragab | UI/UX Designer", description: desc, images: ["/og.png"] },
-  manifest: "/manifest.webmanifest",
+  // app/manifest.webmanifest is picked up by Next.js and linked automatically.
   icons: {
-    icon: [{ url: "/favicon.ico" }, { url: "/icon-192.png", sizes: "192x192", type: "image/png" }, { url: "/icon-512.png", sizes: "512x512", type: "image/png" }],
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
     apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
   },
 };
 
-export const viewport = { themeColor: "#6D28D9" };
+export const viewport = { themeColor: "#0E0A1E" };
 
 // Runs before first paint: saved choice, else the system preference.
 const themeScript = `try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";var d=document.documentElement;d.dataset.theme=t;d.style.colorScheme=t}catch(e){}`;

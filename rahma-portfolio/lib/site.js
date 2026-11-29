@@ -14,12 +14,12 @@ export const site = {
       ar: "أنا رحمة، طالبة تكنولوجيا معلومات في جامعة برج العرب التكنولوجية بالإسكندرية. بصمم مواقع وببنيها، ويهمني إن الواجهة تكون بسيطة وسهلة الاستخدام وبتشتغل فعلاً.",
     },
     {
-      en: "I work in Figma and Canva, and I build what I design in HTML, CSS and JavaScript. At university I studied C++, Python, SQL and Linux, and I learn best by making real projects rather than reading about them.",
-      ar: "بشتغل على فيجما وكانفا، وببني اللي بصممه بإتش تي إم إل وسي إس إس وجافاسكريبت. وفي الجامعة درست سي بلس بلس وبايثون وإس كيو إل ولينكس، وأحسن حاجة بتعلمني هي إني أعمل مشروع حقيقي مش إني أقرا عنه.",
+      en: "I design in Figma and Canva and build with HTML, CSS and JavaScript. I studied C++, Python and SQL at university, and I learn best from real projects.",
+      ar: "بصمم على Figma وCanva، وببني بـ HTML وCSS وJavaScript. درست C++ وPython وSQL في الجامعة، وبتعلم أحسن من المشاريع الحقيقية.",
     },
     {
       en: "I like working in a team and figuring things out together. My goal is to become a web developer who makes practical, well-designed things that people actually use, and to grow from design into full-stack so I can build a product end to end.",
-      ar: "بحب أشتغل في فريق وإننا نفكر في الحاجة سوا. وهدفي أبقى مطورة ويب بتعمل حاجات عملية وشكلها حلو والناس تستخدمها فعلاً، وأطوّر من التصميم للفول ستاك عشان أقدر أبني المنتج من أوله لآخره.",
+      ar: "بحب أشتغل في فريق وإننا نفكر في الحاجة سوا. وهدفي أبقى مطورة ويب بتعمل حاجات عملية وشكلها حلو والناس تستخدمها فعلاً، وأطوّر من التصميم لـ Full-stack عشان أقدر أبني المنتج من أوله لآخره.",
     },
   ],
   education: [
@@ -65,7 +65,7 @@ export const site = {
   ],
   contact: {
     email: "ragabrahma115@gmail.com",
-    github: "https://github.com/Rahmaragab2007",
+    github: "https://github.com/ragabrahma115-droid",
     linkedin: "https://www.linkedin.com/in/rahma-ragab-ab0011426",
   },
 };

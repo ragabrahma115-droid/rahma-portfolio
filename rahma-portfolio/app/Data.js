@@ -14,5 +14,6 @@ export function DataProvider({ initial, children }) {
     getRemote({ cache: "no-store" }).then((d) => { if (live) setData(d); });
     return () => { live = false; };
   }, []);
-  return <Ctx.Provider value={data}>{children}</Ctx.Provider>;
+  const setProfile = (p) => setData((o) => ({ ...o, profile: { ...(o.profile || {}), ...p } }));
+  return <Ctx.Provider value={{ ...data, setProfile }}>{children}</Ctx.Provider>;
 }
