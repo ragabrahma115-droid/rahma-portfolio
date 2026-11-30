@@ -38,6 +38,21 @@ export default function Detail({ p, index }) {
         </section>
       )}
 
+      {(p.versions || []).length > 0 && (
+        <section className="dsec"><h2>{lang === "ar" ? "النسخ" : "Versions"}</h2>
+          <div style={{ display: "grid", gap: "40px", marginTop: "20px" }}>
+            {p.versions.map((v, i) => (
+              <div key={i} style={{ padding: "28px", borderRadius: "20px", border: "1px solid rgba(100,116,139,.25)", display: "grid", gap: "18px" }}>
+                <h3 style={{ margin: 0, fontSize: "1.25rem" }}>{pick(v.title)}</h3>
+                <p style={{ margin: 0, lineHeight: 1.8 }}>{pick(v.text)}</p>
+                <video className="dvideo" style={{ aspectRatio: "16/9", maxWidth: "100%" }} src={v.video} poster={v.poster} controls playsInline preload="metadata" />
+                {v.pdf && <div className="links" style={{ margin: 0 }}><a href={v.pdf} download={v.pdf.split("/").pop()}>{lang === "ar" ? "ملف PDF" : "PDF"}</a></div>}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {proc && proc.kind === "grid" && (
         <section className="dsec"><h2>{t.d.process}</h2>
           <ol className="steps">
