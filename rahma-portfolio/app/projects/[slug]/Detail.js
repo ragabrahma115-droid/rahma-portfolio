@@ -39,15 +39,52 @@ export default function Detail({ p, index }) {
       )}
 
       {(p.versions || []).length > 0 && (
-        <section className="dsec"><h2>{lang === "ar" ? "النسخ" : "Versions"}</h2>
-          <div style={{ display: "grid", gap: "40px", marginTop: "20px" }}>
+        <section className="dsec"><h2>{lang === "ar" ? "نسخ اللعبة" : "The game versions"}</h2>
+          <style>{`.cg-flow{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cg-step{position:relative;overflow:hidden;padding:22px 20px 20px;border-radius:18px;border:1px solid rgba(100,116,139,.25);display:grid;gap:8px;align-content:start;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.cg-step::before{content:"";position:absolute;inset-inline:0;top:0;height:4px;background:linear-gradient(90deg,var(--primary),var(--accent))}
+.cg-step:hover{transform:translateY(-3px);border-color:rgba(139,92,246,.55);box-shadow:0 10px 26px rgba(109,40,217,.16)}
+.cg-num{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;background:linear-gradient(135deg,var(--primary),var(--accent))}
+.cg-card{border-radius:24px;border:1px solid rgba(100,116,139,.25);overflow:hidden;display:grid;transition:box-shadow .25s ease,border-color .25s ease}
+.cg-card:hover{border-color:rgba(139,92,246,.5);box-shadow:0 14px 34px rgba(109,40,217,.14)}
+.cg-head{padding:22px 32px;background:linear-gradient(135deg,rgba(139,92,246,.20),rgba(109,40,217,.05));border-bottom:1px solid rgba(139,92,246,.25);display:flex;align-items:center;gap:12px}
+.cg-head h3{margin:0;font-size:1.35rem}
+.cg-dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));flex:none}
+.cg-body{padding:28px 32px 32px;display:grid;gap:28px}
+.cg-pdf{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;font-weight:600;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+.cg-pdf:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(109,40,217,.35)}
+@media (max-width:640px){.cg-flow{grid-template-columns:1fr}.cg-head{padding:18px 20px}.cg-body{padding:20px}}
+@media (prefers-reduced-motion:reduce){.cg-step,.cg-card,.cg-pdf{transition:none}.cg-step:hover,.cg-pdf:hover{transform:none}}`}</style>
+          {p.versionsIntro && <p style={{ lineHeight: 1.9, marginTop: 0 }}>{pick(p.versionsIntro)}</p>}
+          {(p.flow || []).length > 0 && (
+            <ol className="cg-flow">
+              {p.flow.map((st, k) => (
+                <li className="cg-step" key={k}>
+                  <span className="cg-num">{lang === "ar" ? ["١", "٢", "٣", "٤"][k] : k + 1}</span>
+                  <b>{pick(st.title)}</b>
+                  <span style={{ fontSize: ".92rem", lineHeight: 1.7, opacity: .85 }}>{pick(st.text)}</span>
+                </li>
+              ))}
+            </ol>
+          )}
+          <div style={{ display: "grid", gap: "44px", marginTop: "44px" }}>
             {p.versions.map((v, i) => (
-              <div key={i} style={{ padding: "28px", borderRadius: "20px", border: "1px solid rgba(100,116,139,.25)", display: "grid", gap: "18px" }}>
-                <h3 style={{ margin: 0, fontSize: "1.25rem" }}>{pick(v.title)}</h3>
-                <p style={{ margin: 0, lineHeight: 1.8 }}>{pick(v.text)}</p>
-                <video className="dvideo" style={{ aspectRatio: "16/9", maxWidth: "100%" }} src={v.video} poster={v.poster} controls playsInline preload="metadata" />
-                {v.pdf && <div className="links" style={{ margin: 0 }}><a href={v.pdf} download={v.pdf.split("/").pop()}>{lang === "ar" ? "ملف PDF" : "PDF"}</a></div>}
-              </div>
+              <article className="cg-card" key={i}>
+                <div className="cg-head"><span className="cg-dot" /><h3>{pick(v.title)}</h3></div>
+                <div className="cg-body">
+                  <p style={{ margin: 0, lineHeight: 1.9 }}>{pick(v.text)}</p>
+                  <div style={{ display: "grid", gap: "12px" }}>
+                    <video className="dvideo" style={{ aspectRatio: "16/9", maxWidth: "100%" }} src={v.video} poster={v.poster} controls playsInline preload="metadata" />
+                    {v.videoNote && <p style={{ margin: 0, fontSize: ".9rem", opacity: .8 }}>{pick(v.videoNote)}</p>}
+                  </div>
+                  {v.pdf && (
+                    <div style={{ display: "grid", gap: "12px", justifyItems: "start" }}>
+                      <a className="cg-pdf" href={v.pdf} download={v.pdf.split("/").pop()}>{v.pdfLabel ? pick(v.pdfLabel) : "PDF"}</a>
+                      {v.pdfNote && <p style={{ margin: 0, fontSize: ".9rem", opacity: .8, lineHeight: 1.7 }}>{pick(v.pdfNote)}</p>}
+                    </div>
+                  )}
+                </div>
+              </article>
             ))}
           </div>
         </section>
