@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ui, processes } from "../../../lib/site";
 import { useLang } from "../../Lang";
 import ProjectMedia from "../../ProjectMedia";
+import Gallery from "../../Gallery";
 
 export default function Detail({ p, index }) {
   const { lang } = useLang();
@@ -15,16 +16,17 @@ export default function Detail({ p, index }) {
   const hasLinks = p.view_url || (p.extra_links || []).length > 0 || p.live_url || p.repo_url;
 
   return (
-    <main className="detail">
+    <main className="detail" id="top">
       <Link className="back" href="/#projects">{lang === "ar" ? "→" : "←"} {t.d.back}</Link>
       <h1 className="dtitle">{title}</h1>
       <div className="chips">
         {p.status === "in_progress" && <span className="chip solid">{t.progress}</span>}
         {(p.tags || []).map((x, j) => <span className="chip" dir="auto" key={j}>{x}</span>)}
       </div>
-      <div className="dhero"><ProjectMedia p={p} index={index} lang={lang} badge={false} still /></div>
+      {!p.gallery && <div className="dhero"><ProjectMedia p={p} index={index} lang={lang} badge={false} still /></div>}
 
       <section className="dsec"><h2>{t.d.overview}</h2><p>{overview}</p></section>
+      {p.gallery && <section className="dsec"><Gallery items={p.gallery} /></section>}
       {d.role && <section className="dsec"><h2>{t.d.role}</h2><p>{pick(d.role)}</p></section>}
       {(d.did || []).length > 0 && (
         <section className="dsec"><h2>{t.d.did}</h2>
@@ -73,10 +75,12 @@ export default function Detail({ p, index }) {
                 <div className="cg-head"><span className="cg-dot" /><h3>{pick(v.title)}</h3></div>
                 <div className="cg-body">
                   <p style={{ margin: 0, lineHeight: 1.9 }}>{pick(v.text)}</p>
-                  <div style={{ display: "grid", gap: "12px" }}>
-                    <video className="dvideo" style={{ aspectRatio: "16/9", maxWidth: "100%" }} src={v.video} poster={v.poster} controls playsInline preload="metadata" />
-                    {v.videoNote && <p style={{ margin: 0, fontSize: ".9rem", opacity: .8 }}>{pick(v.videoNote)}</p>}
-                  </div>
+                  {v.conv && (
+                    <div style={{ display: "grid", gap: "12px" }}>
+                      <video className="dvideo" style={{ aspectRatio: "16/9", maxWidth: "100%" }} src={v.conv.video} poster={v.conv.poster} controls playsInline preload="metadata" />
+                      <p style={{ margin: 0, fontSize: ".9rem", opacity: .8 }}>{pick(v.conv.note)}</p>
+                    </div>
+                  )}
                   {v.pdf && (
                     <div style={{ display: "grid", gap: "12px", justifyItems: "start" }}>
                       <a className="cg-pdf" href={v.pdf} download={v.pdf.split("/").pop()}>{v.pdfLabel ? pick(v.pdfLabel) : "PDF"}</a>
@@ -113,7 +117,7 @@ export default function Detail({ p, index }) {
 
       {(p.tools || []).length > 0 && (
         <section className="dsec"><h2>{t.d.tools}</h2>
-          <div className="chips">{(p.tools || []).map((x, j) => <span className="chip" dir="auto" key={j}>{x}</span>)}</div>
+          <ul className="tchips">{(p.tools || []).map((x, j) => <li dir="auto" key={j}>{x}</li>)}</ul>
         </section>
       )}
       {d.outcome && <section className="dsec"><h2>{t.d.outcome}</h2><p>{pick(d.outcome)}</p></section>}

@@ -118,13 +118,38 @@ export default function Header({ hasCerts }) {
   const { lang, setLang } = useLang();
   const t = ui[lang];
   const pathname = usePathname();
-  if (pathname && pathname.startsWith("/admin")) return null;
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("");
   const ids = ["about", "skills", "projects", "experience", ...(hasCerts ? ["certificates"] : []), "contact"];
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 8);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+  useEffect(() => {
+    if (pathname && pathname.startsWith("/projects")) { setActive("projects"); return; }
+    if (pathname !== "/") { setActive(""); return; }
+    const onS = () => {
+      let cur = "";
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 140) cur = id;
+      }
+      setActive(cur);
+    };
+    onS();
+    window.addEventListener("scroll", onS, { passive: true });
+    return () => window.removeEventListener("scroll", onS);
+  }, [pathname, hasCerts]);
+  if (pathname && pathname.startsWith("/admin")) return null;
   return (
-    <header className="nav">
+    <>
+    <a className="skip" href="#top">{t.skip}</a>
+    <header className={"nav" + (scrolled ? " scrolled" : "")}>
       <div className="brand"><PhotoButton lang={lang} /><Link href="/">{site.name[lang]}</Link></div>
       <nav>
-        {ids.map((id) => <Link key={id} href={"/#" + id}>{t.nav[id]}</Link>)}
+        {ids.map((id) => <Link key={id} href={"/#" + id} className={active === id ? "cur" : undefined} aria-current={active === id ? "true" : undefined}>{t.nav[id]}</Link>)}
         <div className="ctl">
           <div className="langs" dir="ltr" role="group" aria-label="Language">
           <button type="button" lang="ar" className={"lopt" + (lang === "ar" ? " on" : "")} aria-pressed={lang === "ar"} onClick={() => setLang("ar")}>AR</button>
@@ -134,10 +159,11 @@ export default function Header({ hasCerts }) {
         </div>
       </nav>
     </header>
+    </>
   );
 }
 
-const FT = { en: { email: "Email", tag: "UI/UX designer", top: "Back to top" }, ar: { email: "الإيميل", tag: "مصممة UI/UX", top: "لفوق" } };
+const FT = { en: { email: "Email", tag: "UI/UX Designer · Web Developer", top: "Back to top" }, ar: { email: "الإيميل", tag: "مصممة واجهات · مطورة ويب", top: "لفوق" } };
 
 export function Footer() {
   const { lang } = useLang();

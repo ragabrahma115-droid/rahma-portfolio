@@ -37,7 +37,9 @@ export const metadata = {
   },
 };
 
-export const viewport = { themeColor: "#0E0A1E" };
+export const viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#ffffff" }, { media: "(prefers-color-scheme: dark)", color: "#0B1120" }] };
+
+const personLd = JSON.stringify({ "@context": "https://schema.org", "@type": "Person", name: "Rahma Ragab", alternateName: "رحمة رجب", jobTitle: "UI/UX Designer and Web Developer", url: base, sameAs: ["https://github.com/ragabrahma115-droid", "https://www.linkedin.com/in/rahma-ragab-ab0011426"] });
 
 // Runs before first paint: saved choice, else the system preference.
 const themeScript = `try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";var d=document.documentElement;d.dataset.theme=t;d.style.colorScheme=t}catch(e){}`;
@@ -47,7 +49,7 @@ export default async function RootLayout({ children }) {
   const remote = await getRemote({ next: { revalidate: 60 } });
   return (
     <html lang="en" suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
+      <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: personLd }} /></head>
       <body className={`${head.variable} ${bodyFont.variable}`}>
         <noscript><style>{".reveal{opacity:1!important;transform:none!important}"}</style></noscript>
         <LangProvider>

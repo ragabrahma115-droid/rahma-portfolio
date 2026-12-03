@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { useRef, useEffect } from "react";
 import { site, ui } from "../lib/site";
 import { useLang } from "./Lang";
 import ProjectMedia from "./ProjectMedia";
@@ -13,19 +14,34 @@ export default function Site({ projects: builtin, certificates, cv, hasPhoto }) 
   const c = site.contact;
   const pick = (o) => o[lang];
   const remote = useRemote();
+  const heroRef = useRef(null);
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el || !window.matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches) return;
+    const btns = [...el.querySelectorAll(".btn")];
+    const fns = btns.map((b) => {
+      const mv = (e) => {
+        const r = b.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) / r.width, dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+        b.style.transform = `translate(${(dx * 8).toFixed(1)}px,${(dy * 6).toFixed(1)}px)`;
+      };
+      const lv = () => { b.style.transform = ""; };
+      b.addEventListener("pointermove", mv); b.addEventListener("pointerleave", lv);
+      return () => { b.removeEventListener("pointermove", mv); b.removeEventListener("pointerleave", lv); };
+    });
+    return () => fns.forEach((f) => f());
+  }, []);
   // Built-in projects first, database projects appended.
-  const projects = [...builtin, ...remote.projects.map(fromRow)];
+  const projects = [...builtin, ...remote.projects.map(fromRow)].filter((p) => !p.hidden);
   const hasCerts = certificates.length > 0;
-  const skillNames = site.skills.flatMap((g) => g.items.map((x) => x.en));
-  const projBySlug = (slug) => projects.find((p) => p.slug === slug);
+  const projBySlug = (slug) => builtin.find((p) => p.slug === slug) || projects.find((p) => p.slug === slug);
 
   return (
     <main id="top">
-      <section className="hero">
+      <section className="hero" ref={heroRef}>
         <div className="hero-text">
         <h1>{pick(site.name)}</h1>
         <p className="eyebrow">{pick(site.role)}</p>
-        <p className="open"><span className="dot" aria-hidden="true" />{pick(site.open)}</p>
         <p className="tagline">{pick(site.tagline)}</p>
         <div className="cta">
           <a className="btn primary" href="#projects">{t.view}</a>
@@ -78,33 +94,33 @@ export default function Site({ projects: builtin, certificates, cv, hasPhoto }) 
 
       <Reveal as="section" id="skills" className="section skills-sec">
         <h2>{t.sec.skills}</h2>
-        <p className="sr-only">{site.skills.map((g) => pick(g.group) + ": " + g.items.map(pick).join(", ")).join(". ")}</p>
-        <div className="marquee" dir="ltr" aria-hidden="true">
-          <div className="mtrack">
-            {[0, 1].map((k) => (
-              <ul className="mgroup" key={k}>
-                {skillNames.map((x, i) => <li key={i} dir="auto"><span>{x}</span></li>)}
+        <div className="skgrid">
+          {site.skills.map((g, gi) => (
+            <div className="skcard" key={gi}>
+              <h3>{pick(g.group)}</h3>
+              <ul className="skchips">
+                {g.items.map((x, k) => <li key={k} dir="auto">{pick(x)}</li>)}
               </ul>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
       </Reveal>
 
       <section id="projects" className="section">
         <h2>{t.sec.projects}</h2>
-        <div className="grid2">
+        <div className="pmq" dir="ltr"><div className="pmq-track">{[0, 1].map((k) => (<div className="pmq-group" key={k} aria-hidden={k === 1 ? "true" : undefined}>
           {projects.map((p, i) => {
             const href = p.slug ? "/projects/" + p.slug : null;
             const media = <ProjectMedia p={p} index={i} lang={lang} still />;
             return (
               <Reveal as="article" className="project" key={p.id}>
                 {href ? <Link href={href} tabIndex={-1} aria-hidden="true">{media}</Link> : media}
-                <div className="pbody">
+                <div className="pbody" dir={lang === "ar" ? "rtl" : "ltr"}>
                   <h3>{href ? <Link href={href}>{(lang === "ar" && p.title_ar) || p.title}</Link> : (lang === "ar" && p.title_ar) || p.title}</h3>
                   <p>{(lang === "ar" && p.description_ar) || p.description}</p>
                   <div className="chips">{(p.tags || []).map((x, j) => <span className="chip" dir="auto" key={j}>{x}</span>)}</div>
                   <div className="links">
-                    {href && <Link href={href}>{t.more}</Link>}
+                    {href && <Link className="pbtn" href={href}>{lang === "ar" ? "عرض المشروع" : "View project"}</Link>}
                     {p.view_url && <a href={p.view_url} target="_blank" rel="noopener noreferrer">{t.viewDesign}</a>}
                     {(p.extra_links || []).map((x, k) => <a key={k} href={x.url} target="_blank" rel="noopener noreferrer">{x[lang]}</a>)}
                     {p.link_url && <a href={p.link_url} target="_blank" rel="noopener noreferrer">{t.visit}</a>}
@@ -115,7 +131,7 @@ export default function Site({ projects: builtin, certificates, cv, hasPhoto }) 
               </Reveal>
             );
           })}
-        </div>
+        </div>))}</div></div>
       </section>
 
       <Reveal as="section" id="experience" className="section">
