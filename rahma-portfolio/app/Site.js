@@ -108,7 +108,7 @@ export default function Site({ projects: builtin, certificates, cv, hasPhoto }) 
 
       <section id="projects" className="section">
         <h2>{t.sec.projects}</h2>
-        <div className="pmq" dir="ltr"><div className="pmq-track">{[0, 1].map((k) => (<div className="pmq-group" key={k} aria-hidden={k === 1 ? "true" : undefined}>
+        <div className="pmq" dir={lang === "ar" ? "rtl" : "ltr"}><div className="pmq-track">{[0].map((k) => (<div className="pmq-group" key={k} aria-hidden={k === 1 ? "true" : undefined}>
           {projects.map((p, i) => {
             const href = p.slug ? "/projects/" + p.slug : null;
             const media = <ProjectMedia p={p} index={i} lang={lang} still />;

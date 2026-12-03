@@ -17,7 +17,7 @@ export default function Detail({ p, index }) {
 
   return (
     <main className="detail" id="top">
-      <Link className="back" href="/#projects">{lang === "ar" ? "→" : "←"} {t.d.back}</Link>
+      <Link className="back backbtn" href="/#projects">{lang === "ar" ? "→" : "←"} {t.d.back}</Link>
       <h1 className="dtitle">{title}</h1>
       <div className="chips">
         {p.status === "in_progress" && <span className="chip solid">{t.progress}</span>}
@@ -131,6 +131,7 @@ export default function Detail({ p, index }) {
           </div>
         </section>
       )}
+      <div className="dback-end"><Link className="back backbtn" href="/#projects">{lang === "ar" ? "→" : "←"} {t.d.back}</Link></div>
     </main>
   );
 }
