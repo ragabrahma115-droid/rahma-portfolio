@@ -664,3 +664,21 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 [data-theme=dark] .brand a{color:#fff}
 [data-theme=dark] .section>h2,[data-theme=dark] #about>h2,[data-theme=dark] .dsec h2,[data-theme=dark] .dtitle{background-image:linear-gradient(90deg,#F5F3FF,#DDD6FE 55%,#C4B5FD);filter:drop-shadow(0 2px 14px rgba(139,92,246,.35))}
 [dir=rtl][data-theme=dark] .section>h2,[data-theme=dark] [dir=rtl] .section>h2,[dir=rtl] [data-theme=dark] .dtitle,[data-theme=dark][dir=rtl] .dsec h2{background-image:linear-gradient(270deg,#F5F3FF,#DDD6FE 55%,#C4B5FD)}
+/* detail pages: rise-in on load, like the hero */
+@media(prefers-reduced-motion:no-preference){
+.detail>.back,.detail>.dtitle,.detail>.chips,.detail>.dhero{animation:rise .55s ease-out both}
+.detail>.dtitle{animation-delay:.08s}
+.detail>.chips{animation-delay:.16s}
+.detail>.dhero{animation-delay:.24s}
+}
+.lb img{max-height:calc(100vh - 150px)}
+/* card pills: side by side on one row */
+.project .links,.gal-cap .links{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.project .links a,.gal-cap .links a{padding:7px 13px;gap:6px;font-size:.88rem;flex:0 0 auto}
+@media(max-width:400px){.project .links a,.gal-cap .links a{padding:7px 11px;font-size:.84rem;gap:5px}}
+@media(max-width:380px){.project .links a,.gal-cap .links a{padding:6px 9px;font-size:.8rem;gap:4px}.project .links,.gal-cap .links{gap:6px}}
+/* enlarge viewer: bigger image, scrolls up and down, close button stays put */
+.lb{display:block;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:68px 16px 32px;overscroll-behavior:contain}
+.lb figure{max-width:min(860px,100%);max-height:none;margin:0 auto;display:grid;gap:14px;justify-items:center}
+.lb img{width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain}
+.lb-x{position:fixed;top:14px;inset-inline-end:18px;z-index:2;background:rgba(255,255,255,.22)}

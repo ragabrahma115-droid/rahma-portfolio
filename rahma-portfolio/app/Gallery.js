@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { createPortal } from "react-dom";
 import { ui } from "../lib/site";
 import { useLang } from "./Lang";
 
@@ -48,7 +49,7 @@ export default function Gallery({ items }) {
           </li>
         ))}
       </ul>
-      {cur && (
+      {cur && createPortal(
         <div className="lb" role="dialog" aria-modal="true" aria-label={cur.title[lang]} onClick={() => setOpen(null)}>
           <button type="button" ref={closeRef} className="lb-x" aria-label={t.close} onClick={() => setOpen(null)}>×</button>
           <figure onClick={(e) => e.stopPropagation()}>
@@ -56,7 +57,7 @@ export default function Gallery({ items }) {
             <figcaption><strong>{cur.title[lang]}</strong> {cur.cap[lang]}</figcaption>
           </figure>
         </div>
-      )}
+        , document.body)}
     </>
   );
 }
